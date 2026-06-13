@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Para Você ❤️🐻</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(#ffd6e7, #ffb6c1);
+    font-family: Arial;
+    text-align:center;
+    overflow:auto;
+}
+
+.urso{
+    font-size:120px;
+    margin-top:40px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    touch-action: manipulation;
+}
+
+#sim{
+    background:green;
+    color:white;
+}
+
+#nao{
+    background:red;
+    color:white;
+    position:absolute;
+}
+
+#mensagem{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    color:#b30059;
+    padding:20px;
+}
+
+#game{
+    display:none;
+    margin-top:20px;
+}
+
+/* ❤️ corações (MOBILE FIX) */
+.heart{
+    position:fixed;
+    font-size:45px;
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    user-select:none;
+    touch-action: manipulation;
+    animation: cair 3s linear forwards;
+}
+
+@keyframes cair{
+    from{transform:translateY(-50px);}
+    to{transform:translateY(100vh);}
+}
+
+/* 🐶 pibble */
+.pibble{
+    display:none;
+    position:fixed;
+    width:120px;
+    z-index:9999;
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.3));
+    transition: left 2s linear, top 2s linear;
+}
+
+/* 💖 final */
+#final{
+    display:none;
+    margin-top:20px;
+    font-size:22px;
+    color:#b30059;
+}
+
+/* 💌 pergunta final */
+#perguntaFinal{
+    display:none;
+    margin-top:20px;
+}
+
+/* 🎬 CINEMA FINAL */
+#finalCinema{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    color:white;
+    text-align:center;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="urso">🐻❤️</div>
+
+<h1>O ursinho tem uma pergunta ❤️</h1>
+<h2>Você sabe o quanto eu amo você?</h2>
+
+<button onclick="mostrarTudo()">Sim 💖</button>
+
+<!-- 💌 mensagem inicial -->
+<div id="mensagem">
+
+<h2>❤️ Eu te amo muito meu amor ❤️</h2>
+
+<p>
+❤️ Eu te amo muito meu amor ❤️<br><br>
+
+Eu te amo dmsss minha neném 💖<br><br>
+
+Você é uma das melhores coisas da minha vida<br>
+e eu sou muito feliz por ter você comigo<br><br>
+
+Eu penso em você todos os dias<br>
+e meu coração fica feliz só de receber uma mensagem sua<br><br>
+
+Eu te amo muito minha princesa 💕<br>
+e vou continuar te amando cada dia mais ❤️
+</p>
+
+<h2>Quer continuar? 💖</h2>
+
+<button id="sim" onclick="iniciarJogo()">Sim 💖</button>
+<button id="nao" onmouseover="foge()">Não 😏</button>
+
+</div>
+
+<!-- 🎮 jogo -->
+<div id="game">
+    <h2>💖 Clique nos corações!</h2>
+    <h3>Pontos: <span id="pontos">0</span></h3>
+</div>
+
+<!-- 💖 final -->
+<div id="final"></div>
+
+<!-- 💌 pergunta final -->
+<div id="perguntaFinal">
+    <h2>💖 vc ainda quer continuar esse momento?</h2>
+
+    <button onclick="continuarMomento()">sim 💖</button>
+    <button onclick="foge()">não 😏</button>
+</div>
+
+<!-- 🐶 pibble -->
+<img id="pibble" class="pibble" src="https://media.giphy.com/media/oiqxP4fuZkuQIJj9Jp/giphy.gif">
+
+<!-- 🎬 CINEMA FINAL -->
+<div id="finalCinema">
+    <div style="margin-top:20vh;">
+        💖
+        <h1 style="font-size:50px;">FIM</h1>
+
+        <p style="max-width:700px; margin:auto; line-height:1.7; font-size:20px;">
+            Obrigado por ter chegado até aqui comigo.<br><br>
+
+            Isso aqui não foi só um jogo… foi sentimento de verdade 💖<br><br>
+
+            Você é muito importante pra mim 🐻❤️<br><br>
+
+            Eu me importo com você de verdade e quero te ver feliz sempre 💖
+        </p>
+
+        <br>
+        <p>💖 fim da história 💖</p>
+    </div>
+</div>
+
+<script>
+
+let pontos = 0;
+let jogoAtivo = false;
+
+/* mensagem inicial */
+function mostrarTudo(){
+    document.getElementById("mensagem").style.display = "block";
+}
+
+/* iniciar jogo */
+function iniciarJogo(){
+    document.getElementById("mensagem").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    jogoAtivo = true;
+    criarCoracoes();
+}
+
+/* ❤️ corações MOBILE FIX */
+function criarCoracoes(){
+    if(!jogoAtivo) return;
+
+    let c = document.createElement("div");
+    c.className = "heart";
+    c.innerHTML = "❤️";
+
+    c.style.left = Math.random()*100 + "vw";
+    c.style.top = "-50px";
+
+    function ganhar(){
+        pontos++;
+        document.getElementById("pontos").innerText = pontos;
+        c.remove();
+
+        if(pontos >= 10){
+            fimJogo();
+        }
+    }
+
+    c.onclick = ganhar;
+    c.addEventListener("touchstart", ganhar);
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 4000);
+    setTimeout(criarCoracoes, 500);
+}
+
+/* fim do jogo */
+function fimJogo(){
+    jogoAtivo = false;
+
+    document.getElementById("game").style.display = "none";
+
+    document.getElementById("final").style.display = "block";
+    document.getElementById("final").innerHTML = `
+    💖 Parabéns meu amor 💖<br><br>
+
+    Eu te amo muito 🐻❤️<br><br>
+
+    Quero fazer você feliz 💕<br><br>
+
+    Sempre vou cuidar de você 😊❤️
+    `;
+
+    document.getElementById("pibble").style.display = "block";
+    moverPibble();
+
+    setTimeout(() => {
+        document.getElementById("perguntaFinal").style.display = "block";
+    }, 2000);
+}
+
+/* 🐶 pibble andando */
+function moverPibble(){
+    let pibble = document.getElementById("pibble");
+
+    function andar(){
+        let x = Math.random() * (window.innerWidth - 120);
+        let y = Math.random() * (window.innerHeight - 120);
+
+        pibble.style.left = x + "px";
+        pibble.style.top = y + "px";
+
+        setTimeout(andar, 1800);
+    }
+
+    andar();
+}
+
+/* botão foge */
+function foge(){
+    let btn = document.querySelector("#perguntaFinal button:nth-child(2)");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random()*80 + "vh";
+    btn.style.left = Math.random()*80 + "vw";
+}
+
+/* final cinema */
+function continuarMomento(){
+
+    document.getElementById("game").style.display = "none";
+    document.getElementById("final").style.display = "none";
+    document.getElementById("perguntaFinal").style.display = "none";
+    document.getElementById("pibble").style.display = "none";
+
+    setTimeout(() => {
+        document.getElementById("finalCinema").style.display = "flex";
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
